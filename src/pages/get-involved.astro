@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import Signup from '../components/Signup.astro';
+---
+<Base title="Get involved" description="Support Build With Vets: give, sponsor a project, volunteer or mentor, and follow the work." scripts={['/js/forms.js']}>
+<section class="page-head"><div class="wrap">
+  <p class="eyebrow">Get involved</p>
+  <h1 class="h2">Veterans build communities.<br><span class="gold">Youth build careers.</span></h1>
+  <p class="sub">There is a place on the crew for donors, sponsors, volunteers and mentors.</p>
+</div></section>
+
+<section class="band light">
+  <div class="wrap">
+    <div class="grid4 three">
+      <div><h3>Give or sponsor</h3><p>Fund training, tools and job-site time for young people learning a trade.</p><p><a class="btn dark" href="/contact/?about=donor">Talk to us about giving</a></p></div>
+      <div><h3>Volunteer or mentor</h3><p>Bring your trade, your service or your time to a crew that is still serving.</p><p><a class="btn dark" href="/contact/?about=volunteer">Offer your time</a></p></div>
+      <div><h3>Bring us a project</h3><p>Building owners and developers: put a veteran-led team on your site.</p><p><a class="btn dark" href="/contact/?about=project">Start the conversation</a></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="signup">
+  <div class="wrap two">
+    <div><p class="eyebrow">Stay close to the work</p><h2>Join the list</h2><p class="sub">Tell us what you want to hear about and we will only send that. One click to leave, any time.</p></div>
+    <Signup id="involved-signup" choices checked={['newsletter']} />
+  </div>
+</section>
+</Base>

@@ -1,0 +1,71 @@
+---
+import Base from '../layouts/Base.astro';
+import Guards from '../components/Guards.astro';
+import { MAX_AGE, SUBMITTED_BY, TRADES } from '../../shared/site';
+---
+<Base title="Apply" description="Apply to the Build With Vets trades program. Young people, parents and guardians, and case workers can all start an application here." scripts={['/js/forms.js']}>
+<section class="page-head"><div class="wrap narrow">
+  <p class="eyebrow">Program application</p>
+  <h1 class="h2">Start here.</h1>
+  <p class="sub">This takes about three minutes. It is not a test and there are no wrong answers. Someone from Build With Vets will follow up with next steps.</p>
+</div></section>
+
+<section class="page"><div class="wrap narrow">
+<form class="f" method="post" action="/api/applications" data-api data-done="We have your application. Someone from Build With Vets will be in touch about next steps.">
+  <Guards />
+
+  <fieldset class="fld">
+    <legend>Who are you applying for?</legend>
+    {SUBMITTED_BY.map((s, i) => <label class="chk"><input type="radio" name="submitted_by" value={s.id} required checked={i === 0}> {s.label}</label>)}
+    <p class="err" data-err="submitted_by"></p>
+  </fieldset>
+
+  <h2 class="f-h">The applicant</h2>
+  <div class="f-row">
+    <div class="fld"><label for="first_name">First name</label><input id="first_name" name="first_name" autocomplete="given-name" required maxlength="80"><p class="err" data-err="first_name"></p></div>
+    <div class="fld"><label for="last_name">Last name</label><input id="last_name" name="last_name" autocomplete="family-name" required maxlength="80"><p class="err" data-err="last_name"></p></div>
+  </div>
+  <div class="f-row">
+    <div class="fld short"><label for="age">Age</label><input id="age" name="age" inputmode="numeric" pattern="[0-9]{1,2}" required maxlength="2" aria-describedby="age-hint"><p class="hint" id="age-hint">Up to {MAX_AGE}. We ask for age, not a birth date.</p><p class="err" data-err="age"></p></div>
+    <div class="fld"><label for="zip">ZIP code <span class="opt">optional</span></label><input id="zip" name="zip" inputmode="numeric" autocomplete="postal-code" maxlength="10"><p class="err" data-err="zip"></p></div>
+  </div>
+  <div class="f-row">
+    <div class="fld"><label for="email">Applicant's email <span class="opt">if they have one</span></label><input id="email" name="email" type="email" autocomplete="email" maxlength="254"><p class="err" data-err="email"></p></div>
+    <div class="fld"><label for="phone">Applicant's phone <span class="opt">if they have one</span></label><input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="30"><p class="err" data-err="phone"></p></div>
+  </div>
+
+  <fieldset class="fld">
+    <legend>Which trades sound interesting?</legend>
+    <div class="chk-grid">
+      {TRADES.map((t) => <label class="chk"><input type="checkbox" name="interests" value={t.id}> {t.label}</label>)}
+    </div>
+    <p class="err" data-err="interests"></p>
+  </fieldset>
+
+  <div data-contact>
+    <h2 class="f-h" data-contact-title>Parent, guardian or referring adult</h2>
+    <p class="hint" data-contact-hint>Needed when the applicant is under 18 or someone else is applying for them.</p>
+    <div class="f-row">
+      <div class="fld"><label for="contact_name">Full name</label><input id="contact_name" name="contact_name" maxlength="120"><p class="err" data-err="contact_name"></p></div>
+      <div class="fld"><label for="contact_relationship">Relationship, or role and organization</label><input id="contact_relationship" name="contact_relationship" maxlength="160"><p class="err" data-err="contact_relationship"></p></div>
+    </div>
+    <div class="f-row">
+      <div class="fld"><label for="contact_email">Email</label><input id="contact_email" name="contact_email" type="email" maxlength="254"><p class="err" data-err="contact_email"></p></div>
+      <div class="fld"><label for="contact_phone">Phone</label><input id="contact_phone" name="contact_phone" type="tel" maxlength="30"><p class="err" data-err="contact_phone"></p></div>
+    </div>
+  </div>
+
+  <div class="fld"><label for="notes">Anything you want us to know? <span class="opt">optional</span></label>
+    <textarea id="notes" name="notes" rows="4" maxlength="1500" aria-describedby="notes-hint"></textarea>
+    <p class="hint" id="notes-hint">Please leave out medical, legal or case details here. If they matter, we will ask in person.</p></div>
+
+  <label class="chk" data-permission><input type="checkbox" name="permission"> <span>The young person knows I am applying for them.</span></label>
+  <p class="err" data-err="permission"></p>
+  <label class="chk"><input type="checkbox" name="consent" required> <span>Build With Vets may use this information to review the application and contact the people named in it. <a href="/privacy/">How we handle it</a></span></label>
+  <p class="err" data-err="consent"></p>
+
+  <p class="f-status" role="status" aria-live="polite"></p>
+  <button class="btn" type="submit">Send application</button>
+</form>
+</div></section>
+</Base>

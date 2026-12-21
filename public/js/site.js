@@ -9,8 +9,8 @@
     { id: 'spaceforce', branch: 'U.S. Space Force',  then: 'Service dress',       now: 'Site planning lead' },
     { id: 'coastguard', branch: 'U.S. Coast Guard',  then: 'Operational uniform', now: 'Finish-out supervisor' }
   ];
-  const img = (id, kind) => `assets/${id}-${kind}.jpg`;
-  const clip = id => `assets/${id}-clip.mp4`; // 8 s: uniform at 0 s, construction role at 8 s
+  const img = (id, kind) => `/assets/${id}-${kind}.jpg`;
+  const clip = id => `/assets/${id}-clip.mp4`; // 8 s: uniform at 0 s, construction role at 8 s
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const WIPE = 700, HOLD = 8200;
   const $ = id => document.getElementById(id);

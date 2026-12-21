@@ -1,0 +1,18 @@
+# Build With Vets
+
+> Build With Vets is an independent nonprofit doing veteran-led community development. It connects at-risk youth and young adults to skills, training and real opportunity in the construction trades. Veterans lead each build from site prep to finish-out, and young people learn every trade beside them. Tagline: Still Serving.
+
+Build With Vets is not affiliated with or endorsed by the U.S. Department of Defense, the Department of Homeland Security or any branch of the U.S. Armed Forces.
+
+## Trades taught
+
+Carpentry, plumbing, electrical, flatwork and concrete, site preparation, roofing, project management, finish-out, mechanical, irrigation, landscaping.
+
+## Pages
+
+- [About](https://buildwithvets.org/about/): the mission and how a veteran-led build works
+- [Programs](https://buildwithvets.org/programs/): trades training and who can apply
+- [Apply](https://buildwithvets.org/apply/): program application for young people, parents and guardians, and case workers
+- [Get involved](https://buildwithvets.org/get-involved/): giving, sponsorship, volunteering and the mailing list
+- [Contact](https://buildwithvets.org/contact/): questions about programs, building projects, giving, volunteering and press
+- [Privacy](https://buildwithvets.org/privacy/): how information sent through the site is handled

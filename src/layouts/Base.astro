@@ -1,0 +1,97 @@
+---
+// One shell for every page: head, header, footer. Pages pass their own title and description.
+interface Props {
+  title: string;
+  description: string;
+  home?: boolean;
+  noindex?: boolean;
+  scripts?: string[];
+}
+const { title, description, home = false, noindex = false, scripts = [] } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const fullTitle = home ? title : `${title} · Build With Vets`;
+const nav = [
+  { href: '/about/', label: 'About' },
+  { href: '/programs/', label: 'Programs' },
+  { href: '/apply/', label: 'Apply' },
+  { href: '/get-involved/', label: 'Get involved' },
+  { href: '/contact/', label: 'Contact' },
+];
+const here = Astro.url.pathname;
+// Structured facts for search engines and AI assistants. Keep in step with public/llms.txt.
+const org = {
+  '@context': 'https://schema.org',
+  '@type': 'NGO',
+  name: 'Build With Vets',
+  url: Astro.site?.href,
+  logo: new URL('/assets/bwv-logo.png', Astro.site).href,
+  slogan: 'Still Serving',
+  description:
+    'Veteran-led community development that connects at-risk youth and young adults to skills, training and real opportunity in the construction trades.',
+  knowsAbout: ['Construction trades training', 'Youth workforce development', 'Veteran-led community development'],
+};
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{fullTitle}</title>
+<meta name="description" content={description}>
+<link rel="canonical" href={canonical}>
+{noindex && <meta name="robots" content="noindex">}
+<meta property="og:title" content={fullTitle}>
+<meta property="og:description" content={description}>
+<meta property="og:type" content="website">
+<meta property="og:url" content={canonical}>
+<meta property="og:image" content={new URL('/assets/bwv-logo.png', Astro.site).href}>
+<meta name="theme-color" content="#1a1a1a">
+<link rel="icon" type="image/png" href="/assets/bwv-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<slot name="head" />
+<link rel="stylesheet" href="/css/site.css">
+<link rel="stylesheet" href="/css/pages.css">
+<script type="application/ld+json" is:inline set:html={JSON.stringify(org)} />
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="hdr">
+  <a class="logo" href="/" aria-label="Build With Vets home"><img src="/assets/bwv-logo.png" alt="Build With Vets, Still Serving" width="542" height="390"></a>
+  <nav aria-label="Main">
+    {nav.map((n) => <a href={n.href} aria-current={here === n.href ? 'page' : undefined}>{n.label}</a>)}
+  </nav>
+  <div class="hdr-end">
+    <details class="menu">
+      <summary>Menu</summary>
+      <div class="menu-list">
+        {nav.map((n) => <a href={n.href} aria-current={here === n.href ? 'page' : undefined}>{n.label}</a>)}
+      </div>
+    </details>
+    <a class="btn" href="/get-involved/">Support the mission</a>
+  </div>
+</header>
+
+<main id="main">
+  <slot />
+</main>
+
+<footer class="ftr">
+  <div class="wrap">
+    <div class="row">
+      <div class="plate"><img src="/assets/bwv-logo.png" alt="Build With Vets" width="542" height="390" loading="lazy"></div>
+      <div>
+        <p>Veteran-led community development and youth exposure to the trades.</p>
+        <nav class="ftr-nav" aria-label="Footer">
+          {nav.map((n) => <a href={n.href}>{n.label}</a>)}
+          <a href="/privacy/">Privacy</a>
+        </nav>
+      </div>
+    </div>
+    <p class="disc">Build With Vets is an independent nonprofit. It is not affiliated with or endorsed by the U.S. Department of Defense, the Department of Homeland Security or any branch of the U.S. Armed Forces. Uniforms shown are generic; portraits and clips are AI-generated and illustrative.</p>
+  </div>
+</footer>
+{scripts.map((s) => <script is:inline src={s} defer></script>)}
+</body>
+</html>

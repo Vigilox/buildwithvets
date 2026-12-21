@@ -1,29 +1,61 @@
 # Build With Vets
 
-Landing site for Build With Vets. Static HTML, CSS and JavaScript with no build step.
+The custom-built platform for buildwithvets.org: static pages, three capture forms, a database and a CRM hand-off. It replaces the legacy WordPress site.
 
-- `index.html`: the page
-- `css/site.css`: tokens, layout and the transition
-- `js/site.js`: branch data, the split-screen hero and the story cards
-- `assets/`: logo, portraits (`*-service.jpg`, `*-site.jpg`) and 8 s clips (`*-clip.mp4`)
+The plan, deliverables and open decisions are in [docs/IMPLEMENTATION_PLAN.md](docs/IMPLEMENTATION_PLAN.md).
 
-## Design
+## Layout
 
-The client chose the Split Screen concept as the page, with the Story Cards image transition.
-The hero shows service on the left and the job site on the right. Changing branch wipes the next
-picture up over the last one behind a gold edge, the same move the story cards make on hover or tap.
-
-With reduced motion on, nothing autoplays and the job-site stills stand in for the clips.
+- `src/`: pages and the shared layout (Astro, built to plain HTML)
+- `public/`: styles, scripts, images and clips, `llms.txt`, `robots.txt`, security headers
+- `shared/site.ts`: trade list and form options used by both the pages and the API
+- `worker/`: the API behind `/api/*` (Cloudflare Worker)
+- `migrations/`: database schema (Cloudflare D1)
+- `tests/`: unit tests
+- `scripts/read-applications.mjs`: decrypts program applications for staff
 
 ## Run it
 
 ```bash
-python3 -m http.server 8000
+npm install
 ```
 
-Then open http://localhost:8000.
+```bash
+printf 'DATA_KEY=%s\nIP_SALT=local\n' "$(openssl rand -base64 32)" > .dev.vars
+```
+
+```bash
+npm run db:migrate:local
+```
+
+```bash
+npm run preview
+```
+
+Then open http://localhost:8787. `npm run dev` serves the pages alone with live reload, without the API.
+
+## Check it
+
+```bash
+npm test
+```
+
+```bash
+npm run typecheck
+```
+
+## Deploy
+
+1. `wrangler d1 create buildwithvets`, then put the printed id in `wrangler.jsonc`.
+2. Set the secrets listed at the bottom of `wrangler.jsonc` with `wrangler secret put <NAME> --env production`. `DATA_KEY` is required: without it the API will not store applications. Keep a copy somewhere safe, because applications cannot be read without it.
+3. `npm run db:migrate:remote -- --env production`
+4. `npm run deploy -- --env production`
+
+## Design
+
+The client chose the Split Screen concept with the Story Cards image transition. `public/css/site.css` and `public/js/site.js` are that design; `public/css/pages.css` extends it to the inner pages and forms. With reduced motion on, nothing autoplays.
 
 ## Before launch
 
-- The two buttons in the gold call-to-action band point at `#`. They need real donation and waitlist links.
-- Portraits and clips are AI-generated stand-ins. Replace the files in `assets/` under the same names once real veterans are filmed, then remove the note under the cards and the last sentence of the footer disclaimer.
+- Portraits and clips are AI-generated stand-ins. Replace the files in `public/assets/` under the same names once real veterans are filmed, then remove the note under the cards and the last sentence of the footer disclaimer.
+- See "Decisions needed" in the plan.

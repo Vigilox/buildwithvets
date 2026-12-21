@@ -1,0 +1,34 @@
+---
+import Base from '../layouts/Base.astro';
+import { TRADES } from '../../shared/site';
+const trades = TRADES.filter((t) => t.id !== 'not_sure');
+---
+<Base title="Programs" description="Trades training for young people, taught on real job sites by veterans: carpentry, plumbing, electrical, concrete, roofing and more.">
+<section class="page-head"><div class="wrap">
+  <p class="eyebrow">Programs</p>
+  <h1 class="h2">Real trades.<br><span class="gold">Real futures.</span></h1>
+  <p class="sub">Young people learn on working job sites beside the veterans who run them. They see every layer of a build, so a trade reads as a real path to income and ownership.</p>
+  <div class="acts"><a class="btn" href="/apply/">Apply to the program</a><a class="btn ghost" href="/contact/?about=program">Ask a question</a></div>
+</div></section>
+
+<section class="band">
+  <div class="wrap">
+    <p class="eyebrow">Skilled pathways</p>
+    <h2>What you can learn</h2>
+    <ul class="trades">{trades.map((t) => <li>{t.label}</li>)}</ul>
+  </div>
+</section>
+
+<section class="band light">
+  <div class="wrap">
+    <p class="eyebrow">Who can apply</p>
+    <h2>Three ways in</h2>
+    <div class="grid4 three">
+      <div><div class="n">1</div><h3>Apply yourself</h3><p>If you are 13 or older you can fill out the application on your own. If you are under 18 we will also ask for a parent or guardian we can reach.</p></div>
+      <div><div class="n">2</div><h3>Parents and guardians</h3><p>Apply for your child. We contact you first, and nothing moves forward without you.</p></div>
+      <div><div class="n">3</div><h3>Case workers and mentors</h3><p>Refer a young person you work with. Tell us your role so we can coordinate with you.</p></div>
+    </div>
+    <div class="acts band-acts"><a class="btn dark" href="/apply/">Start an application</a></div>
+  </div>
+</section>
+</Base>

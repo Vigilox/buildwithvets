@@ -1,0 +1,24 @@
+---
+// Newsletter, donor and volunteer sign-up. Used on the home page and on Get involved.
+import { AUDIENCES } from '../../shared/site';
+import Guards from './Guards.astro';
+interface Props { id?: string; choices?: boolean; checked?: string[] }
+const { id = 'signup', choices = false, checked = ['newsletter'] } = Astro.props;
+---
+<form class="f" id={id} method="post" action="/api/subscribe" data-api data-done="You are on the list. Thank you for standing with us.">
+  <Guards />
+  <div class="f-row">
+    <div class="fld"><label for={`${id}-first`}>First name <span class="opt">optional</span></label><input id={`${id}-first`} name="first_name" autocomplete="given-name" maxlength="80"></div>
+    <div class="fld"><label for={`${id}-email`}>Email</label><input id={`${id}-email`} name="email" type="email" autocomplete="email" required maxlength="254"><p class="err" data-err="email"></p></div>
+  </div>
+  {choices
+    ? <fieldset class="fld"><legend>What would you like to hear about?</legend>
+        {AUDIENCES.map((a) => <label class="chk"><input type="checkbox" name="audiences" value={a.id} checked={checked.includes(a.id)}> {a.label}</label>)}
+        <p class="err" data-err="audiences"></p>
+      </fieldset>
+    : <input type="hidden" name="audiences" value="newsletter">}
+  <label class="chk"><input type="checkbox" name="consent" required> <span>Yes, email me. I can unsubscribe at any time. <a href="/privacy/">Privacy</a></span></label>
+  <p class="err" data-err="consent"></p>
+  <p class="f-status" role="status" aria-live="polite"></p>
+  <button class="btn" type="submit">Sign me up</button>
+</form>
