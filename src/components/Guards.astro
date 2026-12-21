@@ -1,0 +1,8 @@
+---
+// Fields every form carries: where it was sent from, when the page loaded, and a trap for bots.
+---
+<input type="hidden" name="source_page" value={Astro.url.pathname}>
+<input type="hidden" name="t" value="">
+<div class="hp" aria-hidden="true">
+  <label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+</div>

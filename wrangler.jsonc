@@ -1,0 +1,46 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "buildwithvets",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-01",
+  "upload_source_maps": true,
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "html_handling": "force-trailing-slash",
+    "run_worker_first": ["/api", "/api/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "buildwithvets",
+      // Replace with the id printed by `wrangler d1 create buildwithvets`.
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ],
+  // Retries CRM hand-offs that did not go through and prunes the rate-limit log.
+  "triggers": { "crons": ["*/15 * * * *"] },
+  "vars": { "ENVIRONMENT": "development" },
+  "env": {
+    "production": {
+      "vars": { "ENVIRONMENT": "production" },
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "buildwithvets",
+          "database_id": "00000000-0000-0000-0000-000000000000",
+          "migrations_dir": "migrations"
+        }
+      ],
+      "triggers": { "crons": ["*/15 * * * *"] }
+    }
+  }
+  // Secrets, set with `wrangler secret put <NAME> --env production`:
+  //   DATA_KEY            base64 of 32 random bytes; encrypts application details at rest (required in production)
+  //   IP_SALT             any long random string; salts the IP hash used for rate limiting
+  //   TURNSTILE_SECRET    optional; turns on Cloudflare Turnstile checks
+  //   CRM_WEBHOOK_URL     where inquiries are handed to the CRM
+  //   CRM_WEBHOOK_TOKEN   optional bearer token sent with that hand-off
+}

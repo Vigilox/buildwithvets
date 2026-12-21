@@ -1,0 +1,45 @@
+---
+import Base from '../layouts/Base.astro';
+import Signup from '../components/Signup.astro';
+import Waitlist from '../components/Waitlist.astro';
+import RaiseNotice from '../components/RaiseNotice.astro';
+import { DONATE_URL } from '../../shared/site';
+---
+<Base title="Get involved" description="Join the Build With Vets founder list, support the mission, volunteer or bring us a project." scripts={['/js/forms.js']}>
+<section class="page-head"><div class="wrap">
+  <p class="eyebrow">Join the movement</p>
+  <h1 class="h2">Veterans build communities.<br><span class="gold">Youth build careers.</span></h1>
+  <p class="sub">There is a place on the crew for supporters, partners, volunteers and mentors.</p>
+  <div class="acts"><a class="btn" href="#founder-list">Join the founder waitlist</a><a class="btn ghost" href={DONATE_URL} rel="noopener">Support the mission</a></div>
+</div></section>
+
+<section class="band" id="founder-list">
+  <div class="wrap two">
+    <div>
+      <p class="eyebrow">Raise platform</p>
+      <h2>Join the founder list</h2>
+      <p class="sub">Get early access to Build With Vets updates, campaign announcements, partnership opportunities, and founder-level news as we prepare for launch on StartEngine.</p>
+      <p class="sub">Join the founder list to receive the official launch link and campaign updates as soon as we go live.</p>
+      <RaiseNotice />
+    </div>
+    <Waitlist />
+  </div>
+</section>
+
+<section class="band light">
+  <div class="wrap">
+    <div class="grid4 three">
+      <div><h3>Support the mission</h3><p>Give to Build With Vets through our donation page.</p><p><a class="btn dark" href={DONATE_URL} rel="noopener">Give now</a></p></div>
+      <div><h3>Volunteer or mentor</h3><p>Bring your trade, your service or your time to a crew that is still serving.</p><p><a class="btn dark" href="/contact/?about=volunteer">Offer your time</a></p></div>
+      <div><h3>Bring us a project</h3><p>Building owners and developers: put a veteran-led team on your site.</p><p><a class="btn dark" href="/contact/?about=project">Start the conversation</a></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="signup">
+  <div class="wrap two">
+    <div><p class="eyebrow">Stay close to the work</p><h2>Get the build report</h2><p class="sub">Tell us what you want to hear about and we will only send that. One click to leave, any time.</p></div>
+    <Signup id="involved-signup" choices checked={['newsletter']} />
+  </div>
+</section>
+</Base>
