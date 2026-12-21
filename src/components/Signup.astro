@@ -13,7 +13,7 @@ const { id = 'signup', choices = false, checked = ['newsletter'] } = Astro.props
   </div>
   {choices
     ? <fieldset class="fld"><legend>What would you like to hear about?</legend>
-        {AUDIENCES.map((a) => <label class="chk"><input type="checkbox" name="audiences" value={a.id} checked={checked.includes(a.id)}> {a.label}</label>)}
+        {AUDIENCES.filter((a) => a.id !== 'founder').map((a) => <label class="chk"><input type="checkbox" name="audiences" value={a.id} checked={checked.includes(a.id)}> {a.label}</label>)}
         <p class="err" data-err="audiences"></p>
       </fieldset>
     : <input type="hidden" name="audiences" value="newsletter">}

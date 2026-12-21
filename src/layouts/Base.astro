@@ -13,6 +13,7 @@ const fullTitle = home ? title : `${title} · Build With Vets`;
 const nav = [
   { href: '/about/', label: 'About' },
   { href: '/programs/', label: 'Programs' },
+  { href: '/stories/', label: 'Stories' },
   { href: '/apply/', label: 'Apply' },
   { href: '/get-involved/', label: 'Get involved' },
   { href: '/contact/', label: 'Contact' },
@@ -21,13 +22,13 @@ const here = Astro.url.pathname;
 // Structured facts for search engines and AI assistants. Keep in step with public/llms.txt.
 const org = {
   '@context': 'https://schema.org',
-  '@type': 'NGO',
+  '@type': 'Organization',
   name: 'Build With Vets',
   url: Astro.site?.href,
   logo: new URL('/assets/bwv-logo.png', Astro.site).href,
   slogan: 'Still Serving',
   description:
-    'Veteran-led community development that connects at-risk youth and young adults to skills, training and real opportunity in the construction trades.',
+    'A veteran-led model creating empowerment communities from the ground up, while exposing youth to the full value of the trades and real estate development.',
   knowsAbout: ['Construction trades training', 'Youth workforce development', 'Veteran-led community development'],
 };
 ---

@@ -97,12 +97,15 @@ const subscribe = form('subscribe', 'signup', async (input, req, env, ctx) => {
   // The reply is the same whether or not the address was already on the list.
   const audiences = [...new Set([...(existing ? (JSON.parse(existing.audiences) as string[]) : []), ...d.audiences])];
   const id = existing?.id ?? crypto.randomUUID();
+  const extra = [d.first_name, d.last_name, d.phone, d.city, d.state, d.interest];
   const write = existing
-    ? env.DB.prepare("UPDATE subscribers SET audiences = ?, status = 'active', first_name = COALESCE(NULLIF(?, ''), first_name), consent_at = ?, updated_at = ?, unsubscribed_at = NULL WHERE id = ?")
-        .bind(JSON.stringify(audiences), d.first_name, t, t, id)
-    : env.DB.prepare('INSERT INTO subscribers (id, email, first_name, audiences, token, source_page, consent_at, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)')
-        .bind(id, d.email, d.first_name || null, JSON.stringify(audiences), crypto.randomUUID().replace(/-/g, '') + crypto.randomUUID().replace(/-/g, ''), d.source_page || null, t, t, t);
-  await env.DB.batch([write, outboxInsert(env.DB, 'subscriber', id, { received_at: t, email: d.email, first_name: d.first_name, audiences, status: 'active' }, t)]);
+    ? env.DB.prepare(
+        "UPDATE subscribers SET audiences = ?, status = 'active', first_name = COALESCE(NULLIF(?, ''), first_name), last_name = COALESCE(NULLIF(?, ''), last_name), phone = COALESCE(NULLIF(?, ''), phone), city = COALESCE(NULLIF(?, ''), city), state = COALESCE(NULLIF(?, ''), state), interest = COALESCE(NULLIF(?, ''), interest), consent_at = ?, updated_at = ?, unsubscribed_at = NULL WHERE id = ?",
+      ).bind(JSON.stringify(audiences), ...extra, t, t, id)
+    : env.DB.prepare(
+        'INSERT INTO subscribers (id, email, audiences, first_name, last_name, phone, city, state, interest, token, source_page, consent_at, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
+      ).bind(id, d.email, JSON.stringify(audiences), ...extra.map((v) => v || null), crypto.randomUUID().replace(/-/g, '') + crypto.randomUUID().replace(/-/g, ''), d.source_page || null, t, t, t);
+  await env.DB.batch([write, outboxInsert(env.DB, 'subscriber', id, { received_at: t, ...d, audiences, status: 'active' }, t)]);
   ctx.waitUntil(flushOutbox(env));
   return null;
 });

@@ -1,5 +1,5 @@
 // Pure input checks. No network, no database: everything here is covered by tests/validate.test.ts.
-import { AUDIENCES, INQUIRY_KINDS, MAX_AGE, MIN_AGE, SUBMITTED_BY, TRADES } from '../../shared/site';
+import { AUDIENCES, INQUIRY_KINDS, INTERESTS, MAX_AGE, MIN_AGE, SUBMITTED_BY, TRADES } from '../../shared/site';
 
 export type Input = Record<string, string | string[] | undefined>;
 export type Errors = Record<string, string>;
@@ -171,6 +171,11 @@ export function validateApplication(i: Input): Result<Application> {
 export interface Subscription {
   email: string;
   first_name: string;
+  last_name: string;
+  phone: string;
+  city: string;
+  state: string;
+  interest: string;
   audiences: string[];
   source_page: string;
 }
@@ -182,10 +187,24 @@ export function validateSubscription(i: Input): Result<Subscription> {
   let audiences = list(i.audiences);
   if (!audiences.length) audiences = ['newsletter'];
   if (!audiences.every((a) => oneOf(AUDIENCES, a))) e.audiences = 'Pick from the list.';
+  const phone = text(i.phone, 30);
+  if (phone && !phoneOk(phone)) e.phone = 'Enter a phone number with area code, or leave it blank.';
+  const interest = text(i.interest, 40);
+  if (interest && !oneOf(INTERESTS, interest)) e.interest = 'Pick from the list.';
   if (!yes(i.consent)) e.consent = 'Please agree so we can email you.';
   if (Object.keys(e).length) return { ok: false, errors: e };
   return {
     ok: true,
-    data: { email: em, first_name: text(i.first_name, 80), audiences: [...new Set(audiences)], source_page: text(i.source_page, 200) },
+    data: {
+      email: em,
+      first_name: text(i.first_name, 80),
+      last_name: text(i.last_name, 80),
+      phone,
+      city: text(i.city, 80),
+      state: text(i.state, 30),
+      interest,
+      audiences: [...new Set(audiences)],
+      source_page: text(i.source_page, 200),
+    },
   };
 }

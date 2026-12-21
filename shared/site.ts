@@ -28,7 +28,19 @@ export const AUDIENCES = [
   { id: 'newsletter', label: 'Send me the newsletter' },
   { id: 'donor', label: 'Tell me about ways to give' },
   { id: 'volunteer', label: 'Tell me about volunteering' },
+  { id: 'founder', label: 'Put me on the founder list' },
 ] as const;
+
+// "I am interested as", carried over from the founder waitlist on the previous site.
+export const INTERESTS = [
+  { id: 'veteran_supporter', label: 'Veteran supporter' },
+  { id: 'youth_program_supporter', label: 'Youth program supporter' },
+  { id: 'community_partner', label: 'Community partner' },
+  { id: 'potential_investor', label: 'Potential investor' },
+  { id: 'media', label: 'Media / press' },
+] as const;
+
+export const DONATE_URL = 'https://www.zeffy.com/en-US/donation-form/build-with-vets';
 
 export const SUBMITTED_BY = [
   { id: 'self', label: 'Myself' },

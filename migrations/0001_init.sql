@@ -38,7 +38,12 @@ CREATE TABLE subscribers (
   id              TEXT PRIMARY KEY,
   email           TEXT NOT NULL UNIQUE,
   first_name      TEXT,
-  audiences       TEXT NOT NULL,        -- JSON array: newsletter, donor, volunteer
+  last_name       TEXT,
+  phone           TEXT,
+  city            TEXT,
+  state           TEXT,
+  interest        TEXT,                 -- founder list: how the person relates to the mission
+  audiences       TEXT NOT NULL,        -- JSON array: newsletter, donor, volunteer, founder
   status          TEXT NOT NULL DEFAULT 'active' CHECK (status IN ('active','unsubscribed')),
   token           TEXT NOT NULL UNIQUE, -- unsubscribe link token
   source_page     TEXT,

@@ -58,4 +58,5 @@ The client chose the Split Screen concept with the Story Cards image transition.
 ## Before launch
 
 - Portraits and clips are AI-generated stand-ins. Replace the files in `public/assets/` under the same names once real veterans are filmed, then remove the note under the cards and the last sentence of the footer disclaimer.
+- The securities notice in `src/components/RaiseNotice.astro` was copied word for word from the previous site. Do not edit it without counsel.
 - See "Decisions needed" in the plan.

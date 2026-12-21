@@ -67,6 +67,12 @@ describe('subscription', () => {
     const b = validateSubscription({ email: 'a@b.co', consent: 'on', audiences: ['donor', 'donor', 'volunteer'] });
     expect(b.ok && b.data.audiences).toEqual(['donor', 'volunteer']);
   });
+  it('takes the founder-list fields and rejects an unknown interest', () => {
+    const base = { email: 'a@b.co', consent: 'on', audiences: 'founder' };
+    const r = validateSubscription({ ...base, last_name: 'Lee', phone: '555-010-2030', city: 'Dallas', state: 'TX', interest: 'potential_investor' });
+    expect(r.ok && [r.data.last_name, r.data.city, r.data.interest]).toEqual(['Lee', 'Dallas', 'potential_investor']);
+    expect(errorsOf(validateSubscription({ ...base, interest: 'whale', phone: '12' }))).toEqual(['interest', 'phone']);
+  });
   it('needs a real email, a known audience and consent', () => {
     expect(errorsOf(validateSubscription({ email: 'nope', audiences: 'everyone' }))).toEqual(['audiences', 'consent', 'email']);
   });
