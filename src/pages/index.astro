@@ -1,0 +1,85 @@
+---
+import Base from '../layouts/Base.astro';
+import Signup from '../components/Signup.astro';
+import { TRADES } from '../../shared/site';
+const trades = TRADES.filter((t) => t.id !== 'not_sure');
+---
+<Base home title="Build With Vets · Still Serving" description="Veteran-led community development. Veterans lead the build from site prep to finish-out, and young people learn every trade beside them." scripts={['/js/site.js', '/js/forms.js']}>
+<link slot="head" rel="preload" as="image" href="/assets/army-service.jpg">
+
+<section class="hero" id="hero" aria-label="Service and job site, side by side">
+  <div class="half" id="L">
+    <img class="m in" src="/assets/army-service.jpg" alt="">
+    <i class="edge"></i>
+    <span class="st"><b>Then</b> · Service</span>
+    <div class="lab"><h1 class="h1">They served.</h1><p id="pThen">Combat uniform</p></div>
+  </div>
+  <div class="half" id="R">
+    <img class="m in" src="/assets/army-site.jpg" alt="">
+    <i class="edge"></i>
+    <span class="st"><b>Now</b> · Construction</span>
+    <div class="lab"><p class="h1 gold">Now they build.</p><p id="pNow">Site superintendent</p></div>
+  </div>
+  <div class="idx" id="idx" role="group" aria-label="Choose a branch"></div>
+  <div class="branch" id="branch" aria-live="polite">U.S. Army</div>
+</section>
+
+<section class="lede" id="mission">
+  <div><p class="eyebrow">The big idea</p><h2>Same discipline.<br>New mission.</h2></div>
+  <div>
+    <p>Veterans lead the build from site prep to finish-out. Young people work beside them and learn every trade it takes to turn dirt into doors.</p>
+    <p>Every project is a community built, and a set of careers started.</p>
+    <p><a class="btn ghost" href="/about/">About Build With Vets</a></p>
+  </div>
+</section>
+
+<section class="band light" id="how">
+  <div class="wrap">
+    <p class="eyebrow">Process</p>
+    <h2>From dirt to doors</h2>
+    <div class="grid4">
+      <div><div class="n">1</div><h3>Veteran-led development</h3><p>Veterans anchor the culture, work ethic and mission of each project.</p></div>
+      <div><div class="n">2</div><h3>Build with structure</h3><p>Veteran-led teams run a disciplined process: safety, quality, accountability, execution.</p></div>
+      <div><div class="n">3</div><h3>Expose youth</h3><p>Young people see every layer of development, so a trade reads as a real path to income and ownership.</p></div>
+      <div><div class="n">4</div><h3>Deliver impact</h3><p>A stronger community, a trained workforce, new housing and a model that repeats.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="stories" id="stories">
+  <div class="wrap">
+    <div class="top">
+      <div><p class="eyebrow">Six branches. One mission.</p><h2>Meet the crew<br><span class="gold">still serving.</span></h2></div>
+      <div>
+        <p>Every Build With Vets leader served. Hover or tap a card to see where that service led.</p>
+        <div class="acts"><a class="btn" href="/get-involved/">Support the mission</a><a class="btn ghost" href="/stories/">Hear their stories</a></div>
+      </div>
+    </div>
+    <div class="cards" id="cards"></div>
+    <p class="note">Clips and portraits are AI-generated stand-ins until real veterans are filmed.</p>
+  </div>
+</section>
+
+<section class="band" id="trades">
+  <div class="wrap">
+    <p class="eyebrow">Skilled pathways</p>
+    <h2>Real trades. Real futures.</h2>
+    <ul class="trades">{trades.map((t) => <li>{t.label}</li>)}</ul>
+    <div class="acts band-acts"><a class="btn" href="/apply/">Apply to the program</a><a class="btn ghost" href="/contact/?about=program">Ask a question</a></div>
+  </div>
+</section>
+
+<section class="cta" id="support">
+  <div class="wrap">
+    <h2>Veterans build communities.<br>Youth build careers.</h2>
+    <div class="acts"><a class="btn" href="/get-involved/">Support the mission</a><a class="btn" href="/get-involved/#founder-list">Join the founder waitlist</a></div>
+  </div>
+</section>
+
+<section class="band" id="newsletter">
+  <div class="wrap two">
+    <div><p class="eyebrow">Stay close to the work</p><h2>Get the build report</h2><p class="sub">Project updates and program news, straight from the crew. No spam, and one click to leave.</p></div>
+    <Signup id="home-signup" />
+  </div>
+</section>
+</Base>

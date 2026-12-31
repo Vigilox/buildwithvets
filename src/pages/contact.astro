@@ -1,0 +1,36 @@
+---
+import Base from '../layouts/Base.astro';
+import Guards from '../components/Guards.astro';
+import { INQUIRY_KINDS } from '../../shared/site';
+---
+<Base title="Contact" description="Contact Build With Vets about training programs, building projects, giving, volunteering or press." scripts={['/js/forms.js']}>
+<section class="page-head"><div class="wrap narrow">
+  <p class="eyebrow">Contact</p>
+  <h1 class="h2">Talk to the crew.</h1>
+  <p class="sub">Questions about the programs, a project, giving or volunteering all land in the same place and get an answer from a person.</p>
+</div></section>
+
+<section class="page"><div class="wrap narrow">
+<form class="f" method="post" action="/api/inquiries" data-api data-done="Message received. We will get back to you soon.">
+  <Guards />
+  <div class="fld"><label for="kind">What is this about?</label>
+    <select id="kind" name="kind" required data-from-query="about">
+      {INQUIRY_KINDS.map((k) => <option value={k.id}>{k.label}</option>)}
+    </select><p class="err" data-err="kind"></p></div>
+  <div class="f-row">
+    <div class="fld"><label for="name">Your name</label><input id="name" name="name" autocomplete="name" required maxlength="120"><p class="err" data-err="name"></p></div>
+    <div class="fld"><label for="organization">Organization <span class="opt">optional</span></label><input id="organization" name="organization" autocomplete="organization" maxlength="160"></div>
+  </div>
+  <div class="f-row">
+    <div class="fld"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required maxlength="254"><p class="err" data-err="email"></p></div>
+    <div class="fld"><label for="phone">Phone <span class="opt">optional</span></label><input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="30"><p class="err" data-err="phone"></p></div>
+  </div>
+  <div class="fld"><label for="message">Message</label><textarea id="message" name="message" rows="6" required minlength="10" maxlength="4000"></textarea><p class="err" data-err="message"></p></div>
+  <label class="chk"><input type="checkbox" name="consent" required> <span>Build With Vets may use these details to reply to me. <a href="/privacy/">Privacy</a></span></label>
+  <p class="err" data-err="consent"></p>
+  <p class="f-status" role="status" aria-live="polite"></p>
+  <button class="btn" type="submit">Send message</button>
+</form>
+<p class="hint after">Applying to the program? Use the <a href="/apply/">application form</a> instead, so the details are handled the right way.</p>
+</div></section>
+</Base>

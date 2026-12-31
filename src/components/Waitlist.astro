@@ -1,0 +1,30 @@
+---
+// Founder list. Replaces the third-party waitlist form on the previous site: same questions, stored in our own database.
+import { INTERESTS } from '../../shared/site';
+import Guards from './Guards.astro';
+---
+<form class="f" id="founder-form" method="post" action="/api/subscribe" data-api data-done="You are on the founder list. We will send the official launch link and campaign updates as soon as they are ready.">
+  <Guards />
+  <input type="hidden" name="audiences" value="founder">
+  <div class="f-row">
+    <div class="fld"><label for="fl-first">First name</label><input id="fl-first" name="first_name" autocomplete="given-name" required maxlength="80"></div>
+    <div class="fld"><label for="fl-last">Last name</label><input id="fl-last" name="last_name" autocomplete="family-name" required maxlength="80"></div>
+  </div>
+  <div class="f-row">
+    <div class="fld"><label for="fl-email">Email address</label><input id="fl-email" name="email" type="email" autocomplete="email" required maxlength="254"><p class="err" data-err="email"></p></div>
+    <div class="fld"><label for="fl-phone">Mobile number <span class="opt">optional</span></label><input id="fl-phone" name="phone" type="tel" autocomplete="tel" maxlength="30"><p class="err" data-err="phone"></p></div>
+  </div>
+  <div class="f-row">
+    <div class="fld"><label for="fl-city">City <span class="opt">optional</span></label><input id="fl-city" name="city" autocomplete="address-level2" maxlength="80"></div>
+    <div class="fld"><label for="fl-state">State <span class="opt">optional</span></label><input id="fl-state" name="state" autocomplete="address-level1" maxlength="30"></div>
+  </div>
+  <div class="fld"><label for="fl-interest">I am interested as</label>
+    <select id="fl-interest" name="interest" required>
+      <option value="">Select one</option>
+      {INTERESTS.map((o) => <option value={o.id}>{o.label}</option>)}
+    </select><p class="err" data-err="interest"></p></div>
+  <label class="chk"><input type="checkbox" name="consent" required> <span>By joining the list, you agree to receive updates from Build With Vets. You can unsubscribe at any time. <a href="/privacy/">Privacy</a></span></label>
+  <p class="err" data-err="consent"></p>
+  <p class="f-status" role="status" aria-live="polite"></p>
+  <button class="btn" type="submit">Join the list</button>
+</form>

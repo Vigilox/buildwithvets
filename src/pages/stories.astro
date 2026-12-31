@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+// Veteran story videos carried over from the previous site, in the order they appeared there.
+const stories = [
+  { id: '1195203086', name: 'Don Burse Sr.' },
+  { id: '1195205543', name: 'Don Burse Sr., part 2' },
+  { id: '1195206525', name: 'Sgt. Willie Ford' },
+  { id: '1195207630', name: 'Robert Loveless II' },
+  { id: '1195209129', name: 'J.B. Lamb' },
+  { id: '1195210296', name: 'Theodore Clark, USMC' },
+];
+---
+<Base title="Stories" description="Hear from veterans who believe in building stronger communities through leadership, opportunity, and skilled trades.">
+<section class="page-head"><div class="wrap">
+  <p class="eyebrow">Voices of impact</p>
+  <h1 class="h2">Stories from those<br><span class="gold">inspired by the mission.</span></h1>
+  <p class="sub">Hear from veterans, youth, and supporters who believe in building stronger communities through leadership, opportunity, and skilled trades.</p>
+</div></section>
+<section class="page"><div class="wrap">
+  <div class="vids">
+    {stories.map((s) => (
+      <figure class="vid">
+        <div class="frame"><iframe src={`https://player.vimeo.com/video/${s.id}?dnt=1&title=0&byline=0&portrait=0`} title={`Veteran story: ${s.name}`} loading="lazy" allow="fullscreen; picture-in-picture" allowfullscreen></iframe></div>
+        <figcaption><span>Veteran story</span>{s.name}</figcaption>
+      </figure>
+    ))}
+  </div>
+</div></section>
+</Base>
